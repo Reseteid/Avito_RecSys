@@ -1,0 +1,23 @@
+{
+  "release_id": "b4be73d60a2f",
+  "selected_id": "blend_incumbent_clipped_shrink_0.25",
+  "fit_last_day": 4,
+  "stepik_ndcg10": 0.30377645,
+  "local_day4_ndcg10": 0.30811887989884146,
+  "models": {
+    "attention_context": {"features": "context", "iterations": 7, "weight": 0.26502086314142864, "config": {"features": "context", "model": "attention", "rounds": [3, 6, 9], "objective": "listwise", "width": 48, "lr": 0.001}},
+    "yeti_context": {"features": "context", "iterations": 184, "weight": 0.23962318951926928, "config": {"features": "context", "model": "cat", "rounds": [80, 160, 240]}},
+    "deep_context": {"features": "context", "iterations": 9, "weight": 0.2535734318231514, "config": {"features": "context", "model": "deep", "rounds": [2, 4, 8]}},
+    "xe_distance": {"features": "distance", "iterations": 184, "weight": 0.24178251551615068, "config": {"features": "distance", "model": "lgb", "loss": "rank_xendcg", "rounds": [80, 160, 280], "num_leaves": 15, "min_data_in_leaf": 140, "learning_rate": 0.065}}
+  },
+  "normalization": {"mode": "within-slate population z-score", "floor": 1e-8, "clip": [-4, 4]},
+  "encoder": {
+    "repo": "minishlab/potion-multilingual-128M",
+    "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+    "sha256": {
+      "config.json": "595e4cab2093732efd5dbe084fd5c1826b5eea693b73b4c1fd971672867d2e54",
+      "tokenizer.json": "19f1909063da3cfe3bd83a782381f040dccea475f4816de11116444a73e1b6a1",
+      "model.safetensors": "14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397"
+    }
+  }
+}
